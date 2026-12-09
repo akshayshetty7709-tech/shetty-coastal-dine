@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shetty Coastal Dine</title>
+  <meta name="description" content="From the coast to your door, piping hot. Ghee roast, fish and prawns, soups, starters and biryani, veg and non-veg. Pay by UPI, card or cash on delivery.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%230b5563'/%3E%3Cpath d='M16 44 Q32 28 50 44 T84 44' fill='none' stroke='%23e8a317' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M16 66 Q32 50 50 66 T84 66' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#" data-action="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="border-band" aria-hidden="true"></div>
+    <div class="bar wrap">
+      <a class="logo" href="#/" aria-label="Shetty Coastal Dine, home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Shetty Coastal Dine</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <input type="search" id="search-input" placeholder="Search ghee roast, prawns, biryani" aria-label="Search dishes" autocomplete="off">
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+      <nav class="actions" aria-label="Account and cart">
+        <div class="account" id="account"></div>
+        <a class="cart-link" href="#/cart" id="cart-link">
+          <span>Cart</span>
+          <span class="badge" id="cart-badge" hidden>0</span>
+        </a>
+      </nav>
+    </div>
+    <nav class="cats wrap" id="cat-nav" aria-label="Browse the menu">
+      <a href="#/" data-nav="all">Full menu</a>
+      <a href="#/?category=soups" data-nav="c:soups">Soups</a>
+      <a href="#/?category=starters" data-nav="c:starters">Starters</a>
+      <a href="#/?category=seafood" data-nav="c:seafood">Fish and prawns</a>
+      <a href="#/?category=ghee-roast" data-nav="c:ghee-roast">Ghee roast</a>
+      <a href="#/?category=main-course" data-nav="c:main-course">Main course</a>
+      <a href="#/?category=biryani-rice" data-nav="c:biryani-rice">Biryani and rice</a>
+      <a href="#/?category=breads-dosa" data-nav="c:breads-dosa">Breads and dosa</a>
+      <a href="#/?category=desserts-drinks" data-nav="c:desserts-drinks">Desserts and drinks</a>
+      <span class="cats-gap" aria-hidden="true"></span>
+      <a href="#/?diet=veg" data-nav="d:veg">Veg</a>
+      <a href="#/?diet=non-veg" data-nav="d:non-veg">Non-veg</a>
+    </nav>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"><p class="muted">Loading the store...</p></main>
+
+  <footer class="site-footer">
+    <div class="border-band" aria-hidden="true"></div>
+    <div class="wrap foot">
+      <p><strong>Shetty Coastal Dine</strong><br>From the coast to your door, piping hot.</p>
+      <p class="muted">This is a sample restaurant. Payments are simulated and no real money is charged.</p>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
