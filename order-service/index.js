@@ -113,6 +113,35 @@ function setStatus(order, status) {
   order.timeline.push({ status, at: new Date().toISOString() });
 }
 
+// DEMO ONLY: auto-advance an order through the delivery flow.
+// Enabled only when AUTO_ADVANCE=true in the environment.
+const AUTO_STEPS = [
+  ['PREPARING', 60 * 1000],
+  ['OUT_FOR_DELIVERY', 3 * 60 * 1000],
+  ['DELIVERED', 6 * 60 * 1000],
+];
+
+function autoAdvance(orderId) {
+  if (process.env.AUTO_ADVANCE !== 'true') return;
+  for (const [next, ms] of AUTO_STEPS) {
+    setTimeout(async () => {
+      try {
+        const o = await getOrder(orderId);
+        if (!o || !(FLOW[o.status] || []).includes(next)) return; // cancelled or already moved
+        if (next === 'DELIVERED' && o.paymentStatus === 'COD_PENDING') {
+          const r = await call(PAYMENT_URL, `/payments/${o.paymentId}/collect`, { method: 'POST' });
+          if (!r.ok) return console.error(`auto-advance ${orderId}: collect failed`);
+          o.paymentStatus = 'PAID';
+        }
+        setStatus(o, next);
+        await saveOrder(o);
+      } catch (e) {
+        console.error(`auto-advance ${orderId} -> ${next} failed:`, e.message);
+      }
+    }, ms);
+  }
+}
+
 app.get('/health', ah(async (_req, res) => {
   await db.query('SELECT 1');
   res.json({ service: 'order-service', status: 'ok' });
@@ -189,6 +218,7 @@ app.post('/orders', async (req, res) => {
       order.paymentStatus = pay.data.status; // PAID or COD_PENDING
       setStatus(order, 'CONFIRMED');
       await saveOrder(order);
+      autoAdvance(order.id); // DEMO: moves order along when AUTO_ADVANCE=true
       await call(CART_URL, `/cart/${userId}`, { method: 'DELETE' }).catch(() => {});
       return res.status(201).json(order);
     }

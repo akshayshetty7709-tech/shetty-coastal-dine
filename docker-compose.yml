@@ -138,6 +138,7 @@ services:
       PRODUCT_SERVICE_URL: http://product-service:3003
       CART_SERVICE_URL: http://cart-service:3004
       PAYMENT_SERVICE_URL: http://payment-service:3005
+      AUTO_ADVANCE: "${AUTO_ADVANCE:-false}"
     depends_on:
       postgres:
         condition: service_healthy
