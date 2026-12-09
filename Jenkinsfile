@@ -103,23 +103,6 @@ pipeline {
             }
         }
 
-        stage('Deploy with Docker Compose') {
-            steps {
-                sshagent(['backend-sample-key']) {
-                    sh '''
-                      ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "
-                        set -e
-                        cd $DEPLOY_DIR
-                        export HARBOR=$HARBOR TAG=$TAG
-                        docker compose down || true
-                        docker compose up -d
-                        docker image prune -f
-                      "
-                    '''
-                }
-            }
-        }
-
         stage('Smoke Test') {
             steps {
                 sshagent(['backend-sample-key']) {
