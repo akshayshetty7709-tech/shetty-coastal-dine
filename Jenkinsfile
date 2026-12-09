@@ -95,6 +95,7 @@ pipeline {
                               docker tag \\$IMG $HARBOR/\\$svc:latest
                               docker push $HARBOR/\\$svc:$TAG
                               docker push $HARBOR/\\$svc:latest
+                          done
                           "
                         '''
                     }
